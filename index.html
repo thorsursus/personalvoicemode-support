@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Voice Mode — Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f7f4;
+            --text: #1a1a1a;
+            --muted: #6b6b6b;
+            --accent: #7a4eb8;
+            --accent-soft: #efe7fa;
+            --card-bg: #ffffff;
+            --border: #e4e2dd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container { max-width: 680px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+        header { padding: 48px 0 0; text-align: center; }
+
+        .app-icon { width: 80px; height: 80px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
+
+        h1 { font-family: 'Instrument Serif', serif; font-size: 2.4rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 6px; }
+
+        .subtitle { color: var(--muted); font-size: 1.05rem; font-weight: 300; }
+
+        nav { display: flex; gap: 24px; justify-content: center; padding: 32px 0; font-size: 0.9rem; }
+
+        nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid transparent; transition: all 0.2s; }
+
+        nav a:hover, nav a.active { color: var(--text); border-bottom-color: var(--text); }
+
+        main { flex: 1; padding-bottom: 80px; }
+
+        .section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-bottom: 20px; }
+
+        .section h2 { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 12px; }
+
+        .section p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+
+        .section p:last-child { margin-bottom: 0; }
+
+        .contact-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 0.95rem; margin-top: 8px; transition: opacity 0.2s; }
+
+        .contact-link:hover { opacity: 0.75; }
+
+        details { border-bottom: 1px solid var(--border); padding: 16px 0; }
+
+        details:last-child { border-bottom: none; }
+
+        summary { cursor: pointer; font-weight: 500; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+
+        summary::after { content: "+"; font-size: 1.2rem; color: var(--muted); transition: transform 0.2s; }
+
+        details[open] summary::after { content: "−"; }
+
+        summary::-webkit-details-marker { display: none; }
+
+        details p { padding-top: 12px; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+        footer { text-align: center; padding: 32px 0; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+
+        footer a { color: var(--muted); text-decoration: none; }
+
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .section { padding: 24px; }
+            header { padding: 32px 0 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="app-icon">
+                <img src="app-icon.png" alt="Personal Voice Mode" style="width: 80px; height: 80px; border-radius: 18px;">
+            </div>
+            <h1>Personal Voice Mode</h1>
+            <p class="subtitle">Support &amp; Help</p>
+        </div>
+    </header>
+
+    <nav class="container">
+        <a href="index.html" class="active">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="section">
+                <h2>Get in touch</h2>
+                <p>Something not working? Tell us — replies usually go out within a day.</p>
+                <a href="mailto:thorsursus@icloud.com" class="contact-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    thorsursus@icloud.com
+                </a>
+                <p style="margin-top: 16px;">You can also open an issue at <a href="https://github.com/thorsursus/PersonalVoiceMode/issues" style="color: var(--accent);">github.com/thorsursus/PersonalVoiceMode/issues</a>.</p>
+            </div>
+
+            <div class="section">
+                <h2>About the app</h2>
+                <p>Personal Voice Mode is a native iPhone and Apple Watch voice assistant built on the OpenAI Realtime API. Press and talk — or go fully hands-free — to your own GPT-powered assistant, with on-device tools for Calendar, Reminders, web search, durable memory, delegated background research, and meeting notes from Handy Meeting Notes.</p>
+                <p>You bring your own OpenAI API key. There is no Personal-Voice-Mode server in the loop — your key, your conversations, and your tool data stay on your iPhone, your Apple Watch, and (when you make a request) OpenAI.</p>
+            </div>
+
+            <div class="section">
+                <h2>Getting started</h2>
+
+                <details>
+                    <summary>How do I add my OpenAI API key?</summary>
+                    <p>Open Settings → OpenAI Configuration and paste your key. The key is stored in the iOS Keychain and synced to your Apple Watch through a paired-device channel; it never leaves your devices.</p>
+                </details>
+
+                <details>
+                    <summary>How do I pick a voice and model?</summary>
+                    <p>Settings → Voice &amp; Model. The available Realtime models are fetched live from your own OpenAI account; pick whichever voice and model you prefer. The default model is <code>gpt-realtime-1.5</code>.</p>
+                </details>
+
+                <details>
+                    <summary>What's the difference between hands-free and Push-to-Talk?</summary>
+                    <p><strong>Hands-free</strong> uses server-side voice-activity detection. The assistant listens whenever a session is open. <strong>Push-to-Talk</strong> disables server VAD — hold the orb to speak, release to send. PTT is recommended in noisy environments and when battery matters. Toggle the mode in Settings → Audio → Push-to-Talk.</p>
+                </details>
+
+                <details>
+                    <summary>How do tool approvals work?</summary>
+                    <p>Settings → Tool Approvals. The default is "Ask before changes" — read-only tools run immediately, write tools ask first. You can also mark an individual write-tool as "Always allow without asking" inside its detail screen.</p>
+                </details>
+            </div>
+
+            <div class="section">
+                <h2>Tools</h2>
+
+                <details>
+                    <summary>Calendar &amp; Reminders</summary>
+                    <p>Read upcoming events, create new events, list/create/complete reminders. Both ask for confirmation before writing by default. You'll be asked for Calendar / Reminders permission the first time the assistant uses them.</p>
+                </details>
+
+                <details>
+                    <summary>Web search</summary>
+                    <p>Hosted OpenAI search for current facts. Uses your OpenAI API key.</p>
+                </details>
+
+                <details>
+                    <summary>Delegated background research</summary>
+                    <p>Ask the assistant to "look into X and tell me later". Personal Voice Mode submits a background task to OpenAI's Responses API and picks up the result. Your iPhone polls every 6 seconds in the foreground and around 5 minutes in the background. When a task completes, the assistant announces it on the next active session or sends a local notification.</p>
+                </details>
+
+                <details>
+                    <summary>Durable memory ("Remember")</summary>
+                    <p>The assistant can save a fact ("remember that my partner is allergic to peanuts") and surface it in every future session. Edit or wipe the memory at any time in Settings → Memory.</p>
+                </details>
+
+                <details>
+                    <summary>Handy Meeting Notes integration</summary>
+                    <p>If you also use Handy Meeting Notes on the Mac, Personal Voice Mode can read past meeting transcripts, AI minutes, and your personal notes through a shared iCloud Drive container that you own. Nothing about that integration leaves your iCloud.</p>
+                </details>
+            </div>
+
+            <div class="section">
+                <h2>Apple Watch</h2>
+                <p>The watch app runs an <strong>independent</strong> Realtime session — it is not a remote control of the iPhone. Settings, API key, durable memory, and the delegated-task list are synced from your iPhone over WatchConnectivity. Cellular Apple Watches can run a full session anywhere; Wi-Fi-only watches need an internet-connected iPhone or a known Wi-Fi network.</p>
+            </div>
+
+            <div class="section">
+                <h2>Frequently asked questions</h2>
+
+                <details>
+                    <summary>What do I need to run it?</summary>
+                    <p>An iPhone running iOS 18 or later, an OpenAI API account, and an OpenAI API key with access to the Realtime API. An Apple Watch is optional; the companion runs independently and needs its own connectivity.</p>
+                </details>
+
+                <details>
+                    <summary>How much will it cost me to use?</summary>
+                    <p>Personal Voice Mode itself doesn't charge for usage. Costs are whatever OpenAI bills you for your Realtime sessions, web searches, and delegated background research. Watch your usage on the OpenAI dashboard.</p>
+                </details>
+
+                <details>
+                    <summary>Does anything go to a server I don't control?</summary>
+                    <p>No. Audio and conversation content go straight to OpenAI from your device. There is no Personal-Voice-Mode backend, no analytics, no telemetry. See the <a href="privacy.html">Privacy Policy</a>.</p>
+                </details>
+
+                <details>
+                    <summary>The session won't start / disconnects right away.</summary>
+                    <p>Almost always one of: invalid or expired API key, no Realtime access on your OpenAI account, or no network. Double-check Settings → OpenAI Configuration and try a different model in Settings → Voice &amp; Model.</p>
+                </details>
+
+                <details>
+                    <summary>A delegated task is stuck in "running" forever.</summary>
+                    <p>The background task is being polled by your iPhone. Open the app to the foreground — that switches to fast polling (every 6 seconds). If a task has failed on OpenAI's side, the status will flip to "failed" once a poll picks it up.</p>
+                </details>
+
+                <details>
+                    <summary>How do I wipe everything?</summary>
+                    <p>Settings → Reset All Settings. This wipes every preference, the cached API key, durable memory, the delegated-task list, and any debug logs. iOS Calendar/Reminders/Contacts permissions must be revoked separately in iOS Settings → Privacy.</p>
+                </details>
+
+                <details>
+                    <summary>How do I report a bug or request a feature?</summary>
+                    <p>Email <a href="mailto:thorsursus@icloud.com" style="color: var(--accent);">thorsursus@icloud.com</a> or open an issue at <a href="https://github.com/thorsursus/PersonalVoiceMode/issues" style="color: var(--accent);">github.com/thorsursus/PersonalVoiceMode/issues</a>.</p>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Personal Voice Mode &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a></p>
+        </div>
+    </footer>
+</body>
+</html>

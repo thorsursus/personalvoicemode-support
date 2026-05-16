@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Voice Mode — Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f7f4;
+            --text: #1a1a1a;
+            --muted: #6b6b6b;
+            --accent: #7a4eb8;
+            --accent-soft: #efe7fa;
+            --card-bg: #ffffff;
+            --border: #e4e2dd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column; }
+
+        .container { max-width: 680px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+        header { padding: 48px 0 0; text-align: center; }
+
+        .app-icon { width: 80px; height: 80px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
+
+        h1 { font-family: 'Instrument Serif', serif; font-size: 2.4rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 6px; }
+
+        .subtitle { color: var(--muted); font-size: 1.05rem; font-weight: 300; }
+
+        nav { display: flex; gap: 24px; justify-content: center; padding: 32px 0; font-size: 0.9rem; }
+
+        nav a { color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid transparent; transition: all 0.2s; }
+
+        nav a:hover, nav a.active { color: var(--text); border-bottom-color: var(--text); }
+
+        main { flex: 1; padding-bottom: 80px; }
+
+        .section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-bottom: 20px; }
+
+        .section h2 { font-family: 'Instrument Serif', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 12px; }
+
+        .section h3 { font-size: 1rem; font-weight: 500; margin-top: 20px; margin-bottom: 8px; }
+
+        .section h3:first-of-type { margin-top: 0; }
+
+        .section p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+
+        .section p:last-child { margin-bottom: 0; }
+
+        .section ul { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; padding-left: 20px; }
+
+        .section ul li { margin-bottom: 6px; }
+
+        .effective-date { color: var(--muted); font-size: 0.85rem; font-style: italic; margin-bottom: 16px; }
+
+        footer { text-align: center; padding: 32px 0; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+
+        footer a { color: var(--muted); text-decoration: none; }
+
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .section { padding: 24px; }
+            header { padding: 32px 0 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="app-icon">
+                <img src="app-icon.png" alt="Personal Voice Mode" style="width: 80px; height: 80px; border-radius: 18px;">
+            </div>
+            <h1>Personal Voice Mode</h1>
+            <p class="subtitle">Privacy Policy</p>
+        </div>
+    </header>
+
+    <nav class="container">
+        <a href="index.html">Support</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="section">
+                <p class="effective-date">Effective date: May 16, 2026</p>
+
+                <h3>Overview</h3>
+                <p>Personal Voice Mode ("the App") is a native iPhone and Apple Watch front-end for the OpenAI Realtime API. The App is designed to be privacy-first: <strong>there is no Personal-Voice-Mode backend</strong>. Your audio, conversations, and tool data go from your devices directly to OpenAI, under your own OpenAI account.</p>
+
+                <h3>Data we collect</h3>
+                <p>We do <strong>not</strong> collect, store, or transmit any personal data to our servers. We do not operate any backend or cloud service for the App. We do not run analytics, telemetry, crash reporting, or advertising. We have no way of knowing who you are or how you use the App.</p>
+
+                <h3>Data that stays on your device</h3>
+                <p>To do its job, the App stores the following <strong>on your iPhone and Apple Watch only</strong>:</p>
+                <ul>
+                    <li><strong>OpenAI API key</strong> — kept in the iOS Keychain. Synced to a paired Apple Watch through Apple's WatchConnectivity channel and the App's secured app-group container. Used only to authenticate requests to OpenAI.</li>
+                    <li><strong>Settings, tool approval rules, durable memory, recent-session hand-off summary</strong> — kept in <code>UserDefaults</code> and the App Group container.</li>
+                    <li><strong>Delegated task list</strong> — the list of background research tasks, their identifiers, and their delivery state.</li>
+                    <li><strong>Tool debug log</strong> — only generated when the in-app Debug section is enabled (off by default).</li>
+                </ul>
+
+                <h3>Data sent to OpenAI</h3>
+                <p>When you run a Realtime session, your microphone audio is streamed to OpenAI in real time so the assistant can hear and respond. When you invoke a tool that requires an OpenAI call (web search, delegated research, the end-of-session hand-off summariser), the relevant text is sent to OpenAI. This traffic is governed by <a href="https://openai.com/policies/privacy-policy/" style="color: var(--accent);">OpenAI's privacy policy and data-usage terms</a>. Audio is captured only while a session is active.</p>
+                <p>You bring your own API key. The data leaves your device under your account and is not routed through any infrastructure we control.</p>
+
+                <h3>Permissions we request</h3>
+                <ul>
+                    <li><strong>Microphone</strong> — required to capture your voice for the Realtime session.</li>
+                    <li><strong>Calendar</strong> — required if you ask the assistant to read or create calendar events.</li>
+                    <li><strong>Reminders</strong> — required if you ask the assistant to read, create, or complete reminders.</li>
+                    <li><strong>Contacts</strong> — required if you ask the assistant to look up a person's phone number or email address.</li>
+                    <li><strong>Notifications</strong> — used to deliver results from delegated background research tasks.</li>
+                    <li><strong>iCloud Documents</strong> — used for the optional integration with Handy Meeting Notes. Meeting transcripts, AI minutes, and your personal notes are read or written inside your own iCloud Drive container.</li>
+                </ul>
+                <p>You can revoke any of these in iOS Settings → Privacy.</p>
+
+                <h3>Handy Meeting Notes integration</h3>
+                <p>If you also use Handy Meeting Notes on the Mac, the App can read past meeting transcripts, minutes, and notes through a shared iCloud Drive container that you own. Nothing about that integration leaves your iCloud.</p>
+
+                <h3>Apple Watch sync</h3>
+                <p>Settings, the API key, durable memory, and the delegated-task list are synced from your iPhone to your paired Apple Watch over Apple's WatchConnectivity channel and an App-Group file fallback. The sync stays on Apple's infrastructure between your own devices.</p>
+
+                <h3>Data retention and deletion</h3>
+                <p><strong>On your device.</strong> Use Settings → Reset All Settings to wipe every preference, the cached API key, durable memory, the delegated-task list, and any debug logs. iOS privacy permissions must be revoked separately in iOS Settings → Privacy.</p>
+                <p><strong>On OpenAI's side.</strong> Retention follows OpenAI's own policies for your API account. Personal Voice Mode does not control that retention.</p>
+
+                <h3>Analytics and tracking</h3>
+                <p>The App contains <strong>no</strong> analytics, telemetry, crash reporting, advertising identifiers, or third-party tracking SDKs of any kind.</p>
+
+                <h3>Children's privacy</h3>
+                <p>The App is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+                <h3>Changes to this policy</h3>
+                <p>If we update this privacy policy, the changes will be posted on this page with a revised effective date.</p>
+
+                <h3>Contact</h3>
+                <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:thorsursus@icloud.com" style="color: var(--accent);">thorsursus@icloud.com</a>.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Personal Voice Mode &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a></p>
+        </div>
+    </footer>
+</body>
+</html>
