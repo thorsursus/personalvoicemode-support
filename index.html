@@ -111,7 +111,7 @@
         <div class="container">
             <div class="section">
                 <h2>Get in touch</h2>
-                <p>Something not working? Tell us — replies usually go out within a day.</p>
+                <p>Something not working? Tell us what happened and which iPhone and iOS version you use.</p>
                 <a href="mailto:thorsursus@icloud.com" class="contact-link">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -125,8 +125,8 @@
 
             <div class="section">
                 <h2>About the app</h2>
-                <p>Personal Voice Mode is a native iPhone and Apple Watch voice assistant built on the OpenAI Realtime API. Press and talk — or go fully hands-free — to your own GPT-powered assistant, with on-device tools for Calendar, Reminders, web search, durable memory, delegated background research, and meeting notes from Handy Meeting Notes.</p>
-                <p>You bring your own OpenAI API key. There is no Personal-Voice-Mode server in the loop — your key, your conversations, and your tool data stay on your iPhone, your Apple Watch, and (when you make a request) OpenAI.</p>
+                <p>Personal Voice Mode is a native iPhone assistant built on the OpenAI Realtime API. Speak hands-free or with Push-to-Talk, or type in the chat. It can use Calendar and Reminders, search the web, remember information, run delegated research, and work with past meetings from Handy Meeting Notes. You control access to device data and approval of changes. You can also connect your own HTTPS and MCP tools.</p>
+                <p>Live AI features use your own OpenAI API key. The key is stored in the iOS Keychain and sent directly to OpenAI to authenticate your requests. There is no Personal Voice Mode server. Explore Demo Mode uses local sample content and needs no key.</p>
             </div>
 
             <div class="section">
@@ -134,7 +134,12 @@
 
                 <details>
                     <summary>How do I add my OpenAI API key?</summary>
-                    <p>Open Settings → OpenAI Configuration and paste your key. The key is stored in the iOS Keychain and synced to your Apple Watch through a paired-device channel; it never leaves your devices.</p>
+                    <p>Open Settings → OpenAI Configuration and paste your key. The key is stored in the iOS Keychain and sent only to OpenAI to authenticate your requests. You can explore Demo Mode first without a key.</p>
+                </details>
+
+                <details>
+                    <summary>How do I explore the app without an API key?</summary>
+                    <p>On the Welcome screen, tap <em>Explore Demo Mode</em>. The same option appears on the first-run API key screen and in Settings. The labeled demo contains sample conversations, a simulated reminder approval, delegated tasks, and history. It is offline and does not use your microphone, accounts, or personal data. Live AI features require your own OpenAI API key.</p>
                 </details>
 
                 <details>
@@ -175,7 +180,7 @@
 
                 <details>
                     <summary>Delegated background research</summary>
-                    <p>Ask the assistant to "look into X and tell me later". Personal Voice Mode submits a background task to OpenAI's Responses API and picks up the result. Your iPhone polls every 6 seconds in the foreground and around 5 minutes in the background. When a task completes, the assistant announces it on the next active session or sends a local notification.</p>
+                    <p>Ask the assistant to "look into X and tell me later". Personal Voice Mode submits a background task to OpenAI's Responses API and picks up the result. Your iPhone checks frequently while the app is open and requests background refresh from iOS when it is not; iOS decides when background refresh runs. When a task completes, the assistant announces it on the next active session or sends a local notification.</p>
                 </details>
 
                 <details>
@@ -185,13 +190,12 @@
 
                 <details>
                     <summary>Handy Meeting Notes integration</summary>
-                    <p>If you also use Handy Meeting Notes on the Mac, Personal Voice Mode can read past meeting transcripts, AI minutes, and your personal notes through a shared iCloud Drive container that you own. Nothing about that integration leaves your iCloud.</p>
+                    <p>If you also use Handy Meeting Notes on the Mac, Personal Voice Mode can read past meeting transcripts, AI minutes, and your personal notes through a shared iCloud Drive container that you own. When you ask the assistant about a meeting, the selected content is sent to OpenAI as context for its reply.</p>
                 </details>
-            </div>
-
-            <div class="section">
-                <h2>Apple Watch</h2>
-                <p>The watch app runs an <strong>independent</strong> Realtime session — it is not a remote control of the iPhone. Settings, API key, durable memory, and the delegated-task list are synced from your iPhone over WatchConnectivity. Cellular Apple Watches can run a full session anywhere; Wi-Fi-only watches need an internet-connected iPhone or a known Wi-Fi network.</p>
+                <details>
+                    <summary>Where are finished conversations stored?</summary>
+                    <p>Conversation history and its attachments are saved in your own iCloud Drive container when iCloud Drive is available. You can review and delete individual conversations in Settings → History, choose a retention period, or use <em>Forget Everything</em> in Settings → Memory to remove all app data.</p>
+                </details>
             </div>
 
             <div class="section">
@@ -199,17 +203,17 @@
 
                 <details>
                     <summary>What do I need to run it?</summary>
-                    <p>An iPhone running iOS 18 or later, an OpenAI API account, and an OpenAI API key with access to the Realtime API. An Apple Watch is optional; the companion runs independently and needs its own connectivity.</p>
+                    <p>An iPhone running iOS 26.2 or later and an internet connection. Live AI features also need your own OpenAI API account, a valid API key, and access to the Realtime API. Demo Mode works offline without a key.</p>
                 </details>
 
                 <details>
                     <summary>How much will it cost me to use?</summary>
-                    <p>Personal Voice Mode itself doesn't charge for usage. Costs are whatever OpenAI bills you for your Realtime sessions, web searches, and delegated background research. Watch your usage on the OpenAI dashboard.</p>
+                    <p>OpenAI bills your own API account for live Realtime sessions, web searches, image generation, and delegated research. Check prices and usage in your OpenAI account. Demo Mode uses no paid API calls.</p>
                 </details>
 
                 <details>
                     <summary>Does anything go to a server I don't control?</summary>
-                    <p>No. Audio and conversation content go straight to OpenAI from your device. There is no Personal-Voice-Mode backend, no analytics, no telemetry. See the <a href="privacy.html">Privacy Policy</a>.</p>
+                    <p>There is no Personal Voice Mode backend, analytics, or telemetry. Live session audio and content you submit go directly to OpenAI. If you enable your own custom HTTPS or MCP tools, those servers receive the arguments needed for a tool call. See the <a href="privacy.html">Privacy Policy</a>.</p>
                 </details>
 
                 <details>
@@ -219,12 +223,12 @@
 
                 <details>
                     <summary>A delegated task is stuck in "running" forever.</summary>
-                    <p>The background task is being polled by your iPhone. Open the app to the foreground — that switches to fast polling (every 6 seconds). If a task has failed on OpenAI's side, the status will flip to "failed" once a poll picks it up.</p>
+                    <p>Open the app to check again; iOS may delay background refresh. If a task has failed on OpenAI's side, its status changes to "failed" when the app next checks it.</p>
                 </details>
 
                 <details>
                     <summary>How do I wipe everything?</summary>
-                    <p>Settings → Reset All Settings. This wipes every preference, the cached API key, durable memory, the delegated-task list, and any debug logs. iOS Calendar/Reminders/Contacts permissions must be revoked separately in iOS Settings → Privacy.</p>
+                    <p>Use Settings → Memory → <em>Forget Everything</em> to delete the stored API key, preferences, memory, delegated tasks, diagnostics, attachments, and conversation history. <em>Reset All Settings</em> restores preferences but keeps your key and memory. Revoke iOS permissions separately in Settings.</p>
                 </details>
 
                 <details>

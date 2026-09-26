@@ -94,26 +94,54 @@
     <main>
         <div class="container">
             <div class="section">
-                <p class="effective-date">Effective date: 26 July 2026</p>
+                <p class="effective-date">Effective date: 26 September 2026</p>
 
                 <h3>Overview</h3>
-                <p>Personal Voice Mode ("the App") is a native iPhone and Apple Watch front-end for the OpenAI Realtime API. The App is designed to be privacy-first: <strong>there is no Personal-Voice-Mode backend</strong>. Your audio, conversations, and tool data go from your devices directly to OpenAI, under your own OpenAI account.</p>
+                <p>Personal Voice Mode ("the App") is a native iPhone client for the OpenAI Realtime API. <strong>We do not operate an App backend.</strong> Live AI requests go directly from your iPhone to OpenAI under your own OpenAI account. Optional custom HTTPS and MCP tools connect to servers you choose. Explore Demo Mode uses local sample data and makes no network requests.</p>
 
                 <h3>Data we collect</h3>
-                <p>We do <strong>not</strong> collect, store, or transmit any personal data to our servers. We do not operate any backend or cloud service for the App. We do not run analytics, telemetry, crash reporting, or advertising. We have no way of knowing who you are or how you use the App.</p>
+                <p>We do <strong>not</strong> collect App usage data on our servers. We do not operate a backend or cloud service for the App, and we do not run analytics, telemetry, crash reporting, or advertising. If you choose to email support, report a response, or open a GitHub issue, we receive what you send and use it to respond and investigate the issue.</p>
 
-                <h3>Data that stays on your device</h3>
-                <p>To do its job, the App stores the following <strong>on your iPhone and Apple Watch only</strong>:</p>
+                <h3>Data stored on your device</h3>
+                <p>To do its job, the App stores the following <strong>on your iPhone</strong>:</p>
                 <ul>
-                    <li><strong>OpenAI API key</strong> — kept in the iOS Keychain. Synced to a paired Apple Watch through Apple's WatchConnectivity channel and the App's secured app-group container. Used only to authenticate requests to OpenAI.</li>
-                    <li><strong>Settings, tool approval rules, durable memory, recent-session hand-off summary</strong> — kept in <code>UserDefaults</code> and the App Group container.</li>
+                    <li><strong>OpenAI API key</strong> — kept in the iOS Keychain and sent to OpenAI to authenticate your requests.</li>
+                    <li><strong>Settings, tool approval rules, durable memory, recent-session hand-off summary</strong> — kept in <code>UserDefaults</code> and the App Group container. Memory and the hand-off summary are also sent to OpenAI as context for future live sessions.</li>
                     <li><strong>Delegated task list</strong> — the list of background research tasks, their identifiers, and their delivery state.</li>
                     <li><strong>Activity log</strong> — off by default. If you switch on Settings → Diagnostics → Record activity log, the App keeps a local record of tool names, statuses, and timings so you can send it to support. It records no message content and no API keys, is stored with complete file protection, and you can clear it at any time.</li>
                 </ul>
 
                 <h3>Data sent to OpenAI</h3>
-                <p>When you run a Realtime session, your microphone audio is streamed to OpenAI in real time so the assistant can hear and respond. When you invoke a tool that requires an OpenAI call (web search, delegated research, the end-of-session hand-off summariser), the relevant text is sent to OpenAI. This traffic is governed by <a href="https://openai.com/policies/privacy-policy/" style="color: var(--accent);">OpenAI's privacy policy and data-usage terms</a>. Audio is captured only while a session is active.</p>
+                <p>When you run a Realtime session, your microphone audio is streamed to OpenAI so the assistant can hear and respond. Text you type, photos you attach, extracted text from documents, and the results of tools the assistant uses can also be sent to OpenAI as conversation context. Web search, delegated research, image and document creation, and end-of-session summaries make separate requests to OpenAI when used. Audio is captured only while a live session is active. This traffic is governed by <a href="https://openai.com/policies/privacy-policy/" style="color: var(--accent);">OpenAI's privacy policy and data-usage terms</a>.</p>
                 <p>You bring your own API key. The data leaves your device under your account and is not routed through any infrastructure we control.</p>
+
+                <h3>Conversation history in your iCloud</h3>
+                <p>Finished conversations, the delegated tasks that ran, and their files are saved to <strong>your own iCloud Drive</strong>, in the App's private container — the same one the Handy Meeting Notes integration uses. This lets a conversation survive the device and appear on your other devices.</p>
+                <ul>
+                    <li>It is your iCloud account, under Apple's terms. Nothing is copied to us, and we have no way to read it.</li>
+                    <li>How long it is kept is yours to set in Settings → History (one year by default, or indefinitely). Anything older is deleted automatically.</li>
+                    <li>Delete a single conversation from Settings → History, or all of it with <em>Forget Everything</em>. Turning off iCloud Drive for the App stops the archiving.</li>
+                </ul>
+
+                <h3>Attachments and generated files</h3>
+                <p>In the chat you can attach photos and documents, and you can ask the assistant to create an image or a document.</p>
+                <ul>
+                    <li><strong>Photos you attach</strong> are resized on your device and sent to OpenAI as part of that message. Re-encoding removes the photo's embedded metadata, so location data recorded by your camera is not transmitted.</li>
+                    <li><strong>Documents you attach</strong> are read on your device and their <em>text</em> is sent as part of the message. The file itself is never uploaded. A file the App cannot read as text (a scanned PDF, for example) is refused rather than sent.</li>
+                    <li><strong>Files the assistant creates</strong> are generated through your own OpenAI account and stored on your device.</li>
+                    <li>Attachments and generated files are kept in the App's protected storage and may be copied into your iCloud conversation history. <em>Forget Everything</em> deletes the App's local and iCloud copies.</li>
+                </ul>
+                <p>The App does not read your photo library. Photos reach it only through Apple's system picker, one file at a time, for the items you pick.</p>
+
+                <h3>Servers you connect yourself</h3>
+                <p>The App can call two kinds of server that you configure yourself: <strong>custom HTTP tools</strong> and <strong>MCP servers</strong> (Model Context Protocol). Both are off until you add them, and both are addressed by a URL you supply.</p>
+                <ul>
+                    <li>When the assistant calls one of these tools, the arguments it generated for that call — which may quote what you said — are sent to that server. Its response is sent back to OpenAI as part of the conversation. Nothing is sent to a configured server unless its tool is called.</li>
+                    <li>Write actions ask for your approval by default. Read-only tools may run without a prompt, in line with the App's approval policy. You can change these rules in Settings → Tool Approvals.</li>
+                    <li>Credentials for these servers — a token you paste, or the tokens obtained when you sign in to an MCP server through its own OAuth page — are stored in the iOS Keychain on your device and are sent only to the server they belong to. Signing in happens in a system browser sheet; the App never sees your password.</li>
+                    <li>These servers are operated by whoever you point the App at, under their own privacy terms, not ours. Remove a server in Settings → Tools → MCP Servers to delete its cached tool list and its stored credentials.</li>
+                </ul>
+
 
                 <h3>Permissions we request</h3>
                 <ul>
@@ -121,19 +149,20 @@
                     <li><strong>Calendar</strong> — required if you ask the assistant to read or create calendar events.</li>
                     <li><strong>Reminders</strong> — required if you ask the assistant to read, create, or complete reminders.</li>
                     <li><strong>Notifications</strong> — used to deliver results from delegated background research tasks.</li>
-                    <li><strong>iCloud Documents</strong> — used for the optional integration with Handy Meeting Notes. Meeting transcripts, AI minutes, and your personal notes are read or written inside your own iCloud Drive container.</li>
+                    <li><strong>iCloud Documents</strong> — used for conversation history and the optional Handy Meeting Notes integration. These files are stored in your own iCloud Drive container.</li>
                 </ul>
                 <p>You can revoke any of these in iOS Settings → Privacy.</p>
 
                 <h3>Handy Meeting Notes integration</h3>
-                <p>If you also use Handy Meeting Notes on the Mac, the App can read past meeting transcripts, minutes, and notes through a shared iCloud Drive container that you own. Nothing about that integration leaves your iCloud.</p>
+                <p>If you also use Handy Meeting Notes on the Mac, the App can read past meeting transcripts, minutes, and notes through a shared iCloud Drive container that you own. When the assistant uses one of those meeting tools, the selected information is sent to OpenAI as context for its reply.</p>
 
-                <h3>Apple Watch sync</h3>
-                <p>Settings, the API key, durable memory, and the delegated-task list are synced from your iPhone to your paired Apple Watch over Apple's WatchConnectivity channel and an App-Group file fallback. The sync stays on Apple's infrastructure between your own devices.</p>
+                <h3>Explore Demo Mode</h3>
+                <p>The optional demo uses bundled fictional examples. It does not use your microphone, API key, accounts, Calendar, Reminders, iCloud data, or network connection, and it does not write personal data.</p>
 
                 <h3>Data retention and deletion</h3>
-                <p><strong>On your device.</strong> Use Settings → Memory → <em>Forget Everything</em> to wipe every preference, the stored API key, durable memory, the delegated-task list, the activity log, and pending notifications. (<em>Reset All Settings</em> restores preferences only and keeps your key and memory.) Deleting the App removes all of it as well. iOS privacy permissions must be revoked separately in iOS Settings → Privacy.</p>
-                <p><strong>On OpenAI's side.</strong> Retention follows OpenAI's own policies for your API account. Personal Voice Mode does not control that retention.</p>
+                <p><strong>On your device and in iCloud.</strong> Use Settings → Memory → <em>Forget Everything</em> to remove the App's local data and its iCloud conversation history, including the stored API key, durable memory, delegated tasks, attachments, activity log, and pending notifications. (<em>Reset All Settings</em> restores preferences only and keeps your key and memory.) Deleting the App removes its local data but may leave its iCloud files; delete those through the App before uninstalling if you want them removed. iOS privacy permissions must be revoked separately in iOS Settings → Privacy.</p>
+                <p><strong>On OpenAI's side.</strong> Requests are associated with your OpenAI API account. OpenAI says its default abuse-monitoring logs may contain prompts and responses and are normally kept for up to 30 days, subject to its stated exceptions. The Responses API may also retain application state, including results of delegated tasks, according to the settings and endpoint you use. Your account's data controls may differ. See <a href="https://developers.openai.com/api/docs/guides/your-data" style="color: var(--accent);">OpenAI's API data controls</a>. Personal Voice Mode cannot delete data held by OpenAI.</p>
+                <p><strong>Support messages.</strong> If you want us to delete an email or report you sent to support, contact <a href="mailto:thorsursus@icloud.com" style="color: var(--accent);">thorsursus@icloud.com</a>. GitHub issues are subject to GitHub's controls and policies.</p>
 
                 <h3>Reporting a response</h3>
                 <p>Replies are generated by OpenAI's models and can be wrong or inappropriate. To flag one, open the transcript screen in the App, press and hold the response, and choose <em>Report a Concern</em> — that composes an email to <a href="mailto:thorsursus@icloud.com" style="color: var(--accent);">thorsursus@icloud.com</a> containing the response you selected. Nothing is sent until you send the mail, and reports are used only to investigate the App's behaviour.</p>
